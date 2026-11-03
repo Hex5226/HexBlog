@@ -73,7 +73,7 @@ const playlistData = list ? JSON.stringify(list) : "[]";
       
       <div class="lg:w-7/12 flex flex-col gap-5">
         <!-- Main Screen -->
-        <div class="flex-1 relative rounded-[24px] overflow-hidden flex flex-col shadow-neu-in border border-neu-border bg-neu-base min-h-[340px] transition-colors duration-300">
+        <div class="flex-1 relative rounded-[24px] overflow-hidden flex flex-col shadow-neu-in border border-neu-border bg-neu-base min-h-[340px] transition-none">
           <div class="absolute inset-0 z-0 opacity-20 dark:opacity-40 overflow-hidden">
             <img id="player-bg-cover" class="w-full h-full object-cover blur-[50px] scale-150 transition-all duration-700" alt="" src={cover || "https://music.apple.com/assets/product/1000/images/default-cover-icon-d36802.svg"}>
           </div>

@@ -33,6 +33,10 @@ const { className = "" } = Astro.props as ThemeToggleProps;
 </button>  
   
 <script is:inline define:vars={{ SITE_THEME, uniqueId }}>  
+  // Themes treated as dark for icon/type mapping (keep in sync with BaseLayout)
+  const DARK_THEMES = ['dark', 'synthwave', 'halloween', 'forest', 'black', 'luxury', 'dracula', 'business', 'night', 'coffee'];
+  const isDarkTheme = (theme) => theme === SITE_THEME.dark || DARK_THEMES.includes(theme);
+
   // Function to update icons based on current theme for a specific toggle button  
   const updateThemeIcons = (toggleButton, isDark) => {  
     if (!toggleButton) return;  
@@ -60,7 +64,17 @@ const { className = "" } = Astro.props as ThemeToggleProps;
     const currentTheme = document.documentElement.getAttribute("data-theme");  
   
     // Initialize icon state based on current theme  
-    updateThemeIcons(themeToggle, currentTheme === SITE_THEME.dark);  
+    updateThemeIcons(themeToggle, isDarkTheme(currentTheme));  
+
+    // Keep icon in sync when theme changes externally (e.g. ThemeSelector / mobile settings)  
+    const themeObserver = new MutationObserver(() => {  
+      const currentTheme = document.documentElement.getAttribute("data-theme");  
+      if (currentTheme) updateThemeIcons(themeToggle, isDarkTheme(currentTheme));  
+    });  
+    themeObserver.observe(document.documentElement, {  
+      attributes: true,  
+      attributeFilter: ['data-theme']  
+    });  
   
     // Toggle theme on click  
     themeToggle.addEventListener("click", () => {  
@@ -82,7 +96,7 @@ const { className = "" } = Astro.props as ThemeToggleProps;
       // Update icons for all theme toggles on the page  
       const allToggles = document.querySelectorAll("[data-theme-toggle]");  
       allToggles.forEach((toggle) => {  
-        updateThemeIcons(toggle, newTheme === SITE_THEME.dark);  
+        updateThemeIcons(toggle, isDarkTheme(newTheme));  
       });  
   
       // Remove animation class after animation completes  

@@ -246,6 +246,7 @@ const getCategoryDisplayName = (category: string): string => {
   )}  
 </div>
   
+{umamiConfig.enable && (
 <script is:inline define:vars={{ umamiConfig }}> 
   // 使用 sessionStorage 来避免重复加载  
   let statsData = null;  
@@ -401,7 +402,8 @@ function initTagsToggle() {
     // 页面切换时重新初始化  
     init();  
   });  
-</script> 
+</script>
+)}
   
 <style>  
 .card-base {  

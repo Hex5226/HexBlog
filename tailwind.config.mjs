@@ -6,6 +6,7 @@ import tailwindcssAnimate from "tailwindcss-animate";
 import { SITE_THEME } from "./src/config";
 
 export default {
+  darkMode: ['selector', '[data-theme-type="dark"]'],
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {

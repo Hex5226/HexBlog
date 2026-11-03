@@ -130,6 +130,8 @@ const themes = [
 <script is:inline define:vars={{ SITE_THEME }}>
   document.addEventListener("astro:page-load", () => {
     // Dark/Light Toggle Logic
+    // Themes treated as dark for icon/type mapping (keep in sync with BaseLayout)
+    const isDarkTheme = (theme) => theme === SITE_THEME.dark || ['dark', 'synthwave', 'halloween', 'forest', 'black', 'luxury', 'dracula', 'business', 'night', 'coffee'].includes(theme);
     const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
     
     const updateMobileThemeIcons = (isDark) => {
@@ -150,7 +152,7 @@ const themes = [
 
     // Initialize icon state
     const currentTheme = document.documentElement.getAttribute("data-theme");
-    updateMobileThemeIcons(currentTheme === SITE_THEME.dark);
+    updateMobileThemeIcons(isDarkTheme(currentTheme));
 
     if (mobileThemeToggle) {
       mobileThemeToggle.addEventListener("click", () => {
@@ -223,7 +225,7 @@ const themes = [
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
         
-        const isDark = ['dark', 'synthwave', 'halloween', 'forest', 'black', 'luxury', 'dracula', 'business', 'night', 'coffee'].includes(theme);
+        const isDark = isDarkTheme(theme);
         document.documentElement.setAttribute('data-theme-type', isDark ? 'dark' : 'light');
 
         updateMobileThemeIcons(isDark);
