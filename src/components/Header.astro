@@ -6,6 +6,10 @@ import type { HeaderProps } from "@interfaces/data";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, favicon, image } = Astro.props as HeaderProps;
+
+// 字体地址集中一处维护，避免重复
+const FONT_CSS_URL =
+  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Nunito:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap";
 ---
 
 <meta charset="utf-8" />
@@ -37,10 +41,14 @@ const { title, description, favicon, image } = Astro.props as HeaderProps;
 
 <link rel="canonical" href={canonicalURL.toString()} />
 
-<!-- Google Fonts -->
+<!-- Google Fonts：异步加载，避免国内网络下阻塞首屏渲染 -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href={FONT_CSS_URL} />
 <link
-  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Nunito:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap"
+  href={FONT_CSS_URL}
   rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
 />
+<noscript><link href={FONT_CSS_URL} rel="stylesheet" /></noscript>
