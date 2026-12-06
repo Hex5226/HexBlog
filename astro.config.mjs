@@ -24,7 +24,14 @@ export default defineConfig({
     envPrefix: ['PUBLIC_', 'NEXT_PUBLIC_'],
     define: {
       'import.meta.env.YAML_GITHUB_CONFIG': JSON.stringify(GITHUB_CONFIG || null)
-    }
+    },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: "modern-compiler",
+        },
+      },
+    },
   },
   site: USER_SITE,
   output: "static",
@@ -222,14 +229,5 @@ export default defineConfig({
         content: { type: "text", value: "↗" },
       },
     ]],
-  },
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: "modern-compiler",
-        },
-      },
-    },
   },
 });
