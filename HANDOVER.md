@@ -29,7 +29,7 @@ AIGC:
 | 仓库 | git@github.com:Hex5226/HexBlog.git（分支 main，公开仓库） |
 | 本地路径 | `D:\Project\Blog` |
 | 生产服务器 | 自有云服务器（Ubuntu，2 vCPU / 2 GB 内存 + 3 GB swap），SSH 端口 28822，仅密钥登录 |
-| 主题来源 | 基于开源模板 Ryuchan（kobaridev/RyuChan）二次开发，`package.json` 中 name 仍为 `ryuchan`，version 2.0.0 |
+| 主题来源 | 基于开源模板 Ryuchan（kobaridev/RyuChan）二次开发；`package.json` 中 name 已改为 `hexblog`，version 2.0.0 |
 | 内容定位 | 计算机硬件/外设科普、系统排障笔记、编程学习笔记、动漫与音乐等杂项 |
 
 站点是纯静态博客，构建产物为 `dist/`，无服务端运行时依赖。
@@ -78,7 +78,6 @@ D:\Project\Blog
 ├── ryuchan.config.yaml     # 站点总配置（站点信息/用户/GitHub/统计/评论）
 ├── tailwind.config.mjs     # Tailwind 配置（含 darkMode，关键）
 ├── pnpm-workspace.yaml     # 允许 esbuild/sharp/swup/unrs-resolver 的构建脚本
-├── vercel.json             # Vercel 部署配置（历史遗留）
 ├── public/                 # 静态资源，原样拷贝到 dist 根
 │   ├── banner/  image/  js/
 │   ├── favicon.png  logo.png  profile.png  home.webp
@@ -357,7 +356,7 @@ git -c safe.directory='*' status
 - Google Fonts 在国内不可达，当前为异步加载 + 系统字体兜底，后续可考虑自托管字体子集
 - 未接入 CDN（静态资源缓存头已就绪，接 CDN 时需注意发布后刷新缓存）
 - `nav.hexblog.top` 导航子站是否迁到自有服务器（当前与主站分离）
-- 迁到自有服务器后，Vercel 上的旧部署是否保留或停用
+- 迁到自有服务器后，Vercel 上的旧部署是否彻底停用（仓库内 `vercel.json` 已于 2026-12-07 移除，需要时从 git 历史恢复）
 - 搜索引擎收录情况未主动提交
 - 流量统计口径不统一：Clarity 仍在线（`BaseLayout.astro` 硬编码），Umami 已废弃
 
