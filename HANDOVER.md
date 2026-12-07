@@ -185,6 +185,8 @@ bash /opt/hexblog-ops/deploy.sh --force   # 用当前 HEAD 重新构建发布
 tail -f /www/wwwlogs/hexblog-deploy.log   # 查看部署日志
 ```
 
+> **推送通道**：`origin` 使用 HTTPS，本机凭据保存在系统凭据管理器（令牌文件在仓库之外），`git push` 可直接使用。换机器时需自备凭据，或改用 SSH 密钥（配好后 `git remote set-url origin git@github.com:Hex5226/HexBlog.git` 即可）。
+
 > **为什么服务器不跑 `astro check`**：该机 2 GB 内存，`astro check` 峰值超过 1 GB 会 OOM（实测 1024 MB 堆即触发）。类型检查保留为本地质量门（推送前 `pnpm check`），服务器只负责构建。
 >
 > **内存守卫**：构建前检查 MemAvailable，低于 900 MB 自动推迟到下一分钟；nginx 已设 `OOMScoreAdjust=-900`，极端情况下被 OOM 的是构建进程而不是站点。
